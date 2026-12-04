@@ -1,102 +1,101 @@
-const copyButton = document.querySelector('[data-copy]');
-
-copyButton?.addEventListener('click', async () => {
-  const command = copyButton.dataset.copy;
-  if (!command) return;
-  try {
-    await navigator.clipboard.writeText(command);
-    copyButton.textContent = 'Copied';
-  } catch {
-    const helper = document.createElement('textarea');
-    helper.value = command;
-    helper.setAttribute('readonly', '');
-    helper.style.position = 'fixed';
-    helper.style.opacity = '0';
-    document.body.append(helper);
-    helper.select();
-    copyButton.textContent = document.execCommand('copy') ? 'Copied' : 'Select & copy';
-    helper.remove();
-  }
-  window.setTimeout(() => { copyButton.textContent = 'Copy'; }, 1800);
-});
-
-const scenarios = {
+const examples = {
   missing: {
-    change: 'The agent adds login code and a test.',
-    test: 'Test: login succeeds (passed)',
-    binding: 'REQ-1: no explicit test binding',
-    reason: 'A passing test is not proof until it is bound to the requirement.',
-    verified: false,
+    test: ['PASS', 'pass', 'sign-in succeeds'],
+    binding: ['MISSING', 'warn', 'No testcase bound'],
+    verdict: ['NOT_VERIFIED', 'warn', '!', 'The test passes, but it hasn’t been tied to this requirement.'],
+    requirement: 'UNVERIFIED',
+    proof: 'proof_111111111111111111111111',
   },
   verified: {
-    change: 'The exact login test is bound to REQ-1.',
-    test: 'Fresh test: login succeeds (passed)',
-    binding: 'REQ-1: bound to the login test',
-    reason: 'The exact test passes against the current repository state.',
-    verified: true,
+    test: ['PASS', 'pass', 'sign-in succeeds'],
+    binding: ['BOUND', 'pass', 'REQ-1 → sign-in succeeds'],
+    verdict: ['VERIFIED', 'pass', '✓', 'The bound test passes against this repository state.'],
+    requirement: 'VERIFIED',
+    proof: 'proof_222222222222222222222222',
   },
   regression: {
-    change: 'A later change breaks login with valid credentials.',
-    test: 'Fresh test: login succeeds (failed)',
-    binding: 'REQ-1: still bound to the login test',
-    reason: 'The previous passing result does not count for the changed code.',
-    verified: false,
+    test: ['FAIL', 'fail', 'sign-in succeeds'],
+    binding: ['BOUND', 'pass', 'REQ-1 → sign-in succeeds'],
+    verdict: ['NOT_VERIFIED', 'fail', '×', 'A new change broke sign-in. The previous pass can’t be reused.'],
+    requirement: 'FAILED',
+    proof: 'proof_333333333333333333333333',
   },
 };
 
-const scenarioSelect = document.querySelector('[data-scenario]');
-const replayButton = document.querySelector('[data-replay]');
-const terminalStatus = document.querySelector('[data-terminal-status]');
-const proof = document.querySelector('#demo-proof');
+const find = (name) => document.querySelector('[data-' + name + ']');
+const scenarios = [...document.querySelectorAll('[data-scenario]')];
 
-if (scenarioSelect && replayButton && terminalStatus && proof) {
-  const steps = [...proof.querySelectorAll('.proof-step')];
-  const change = proof.querySelector('[data-demo-change]');
-  const test = proof.querySelector('[data-demo-test]');
-  const binding = proof.querySelector('[data-demo-binding]');
-  const reason = proof.querySelector('[data-demo-reason]');
-  const verdict = proof.querySelector('[data-demo-verdict]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const idleStatus = terminalStatus.textContent;
-  let replayTimers = [];
-
-  function stopReplay() {
-    replayTimers.forEach((timer) => window.clearTimeout(timer));
-    replayTimers = [];
-    steps.forEach((step) => step.classList.add('is-visible'));
-    terminalStatus.textContent = idleStatus;
-  }
-
-  function showScenario() {
-    stopReplay();
-    const scenario = scenarios[scenarioSelect.value] ?? scenarios.missing;
-    change.textContent = scenario.change;
-    test.textContent = scenario.test;
-    binding.textContent = scenario.binding;
-    reason.textContent = scenario.reason;
-    verdict.textContent = scenario.verified ? 'VERIFIED' : 'NOT_VERIFIED';
-    verdict.classList.toggle('not-verified', !scenario.verified);
-  }
-
-  function replayProof() {
-    stopReplay();
-    if (reducedMotion.matches) return;
-    steps.forEach((step) => step.classList.remove('is-visible'));
-    terminalStatus.textContent = 'Replaying example…';
-    replayTimers = steps.map((step, index) => window.setTimeout(() => {
-      step.classList.add('is-visible');
-      if (index === steps.length - 1) stopReplay();
-    }, 280 * (index + 1)));
-  }
-
-  scenarioSelect.addEventListener('change', showScenario);
-  replayButton.addEventListener('click', replayProof);
-  function updateMotion() {
-    stopReplay();
-    replayButton.hidden = reducedMotion.matches;
-  }
-  reducedMotion.addEventListener('change', updateMotion);
-  showScenario();
-  updateMotion();
-  document.querySelector('[data-demo-controls]').hidden = false;
+function setRow(name, [label, tone, detail]) {
+  const badge = find(name + '-badge');
+  badge.textContent = label;
+  badge.className = 'tag ' + tone;
+  find(name + '-detail').textContent = detail;
 }
+
+function showExample(key) {
+  const example = examples[key];
+  if (!example) return;
+  const [status, tone, symbol, reason] = example.verdict;
+  scenarios.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.scenario === key)));
+  setRow('test', example.test);
+  setRow('bind', example.binding);
+  find('verdict-card').dataset.tone = tone;
+  find('verdict-icon').textContent = symbol;
+  find('demo-verdict').textContent = status;
+  find('demo-reason').textContent = reason;
+  find('proof-json').textContent = JSON.stringify({
+    version: 1,
+    intentId: 'PM-0001',
+    proofId: example.proof,
+    status,
+    requirements: [{ requirementId: 'REQ-1', status: example.requirement }],
+  }, null, 2);
+}
+
+scenarios.forEach((button) => button.addEventListener('click', () => showExample(button.dataset.scenario)));
+
+const copyTimers = new WeakMap();
+const copyStatus = find('copy-status');
+
+async function copyText(value) {
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard not available');
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    field.setAttribute('readonly', '');
+    document.body.append(field);
+    const previousFocus = document.activeElement;
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+    }
+  }
+}
+
+document.querySelectorAll('[data-copy-target]').forEach((button) => {
+  const originalLabel = button.textContent;
+  button.addEventListener('click', async () => {
+    const source = document.querySelector(button.dataset.copyTarget);
+    if (!source) return;
+    const ok = await copyText(source.textContent.trim());
+    window.clearTimeout(copyTimers.get(button));
+    button.textContent = ok ? 'Copied' : 'Select and copy';
+    copyStatus.textContent = ok ? 'Copied to clipboard.' : 'Copy failed. Select and copy the text manually.';
+    copyTimers.set(button, window.setTimeout(() => {
+      button.textContent = originalLabel;
+      copyStatus.textContent = '';
+    }, 2000));
+  });
+});
+
+document.querySelectorAll('[data-enhance]').forEach((element) => { element.hidden = false; });

@@ -81,6 +81,8 @@ Stored ProofPacks are historical artifacts. The CLI does not accept them as curr
 
 `projectmind proof history` and the read-only `projectmind_list_proof_history` MCP tool list validated historical ProofPack metadata. Both support an intent filter and a bounded limit; the MCP response omits local artifact paths. `projectmind_diff_proof_history` compares two managed historical artifacts by validated proof id. The MCP tools read only ProjectMind's managed proof directory and never accept an arbitrary file path. Listing or comparing history does not execute checks, compare repository freshness, or refresh a verdict.
 
+Use `projectmind proof show <proof-id> [--json]` to inspect one entry from `projectmind proof history` by ID. It reports the recorded verdict, commit, and each requirement’s status and evidence count without printing raw logs or file paths. Listing an artifact does not check freshness or run verification; use `proof status` for latest-artifact freshness or `verify` for a fresh run. Exit 0 means the artifact was read and validated, not that its recorded verdict was `VERIFIED`.
+
 Claims remain `UNPROVEN` data and are never verification inputs. `claim report` classifies only explicit links as `DECLARED_ONLY`, `EVIDENCE_LINKED`, or `VERIFIED_REQUIREMENT_LINKED`. The strongest level means that every referenced evidence record is passing and belongs to the named verified requirement in the latest historical ProofPack; it does not establish that the free-form claim text is true and never updates a verdict.
 
 ## Trust boundary

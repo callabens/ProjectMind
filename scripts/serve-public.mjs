@@ -11,7 +11,7 @@ const option = (name, fallback) => {
 const host = option('--host', '127.0.0.1');
 const port = Number(option('--port', '4173'));
 const root = join(process.cwd(), 'public');
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
 createServer((request, response) => {
   const requested = decodeURIComponent(new URL(request.url ?? '/', 'http://local').pathname);

@@ -17,7 +17,7 @@ import { getClaimReport, recordClaim } from "../../../packages/claims/src/index.
 import { PROJECTMIND_VERSION } from "../../../packages/core/src/index.ts";
 import { diagnoseProject } from "../../../packages/doctor/src/index.ts";
 import { formatPullRequestComment } from "../../../packages/report/src/pr-comment.ts";
-import { diffProofPacks, getHistoricalProofStatus, getHistoricalVerificationFeedback, listProofPackHistory, validateProofPack } from "../../../packages/proofpack/src/index.ts";
+import { diffProofPacks, getHistoricalProofStatus, getHistoricalVerificationFeedback, listProofPackHistory, summarizeHistoricalProof, validateProofPack } from "../../../packages/proofpack/src/index.ts";
 import { scaffoldProvider } from "../../../packages/sdk/src/scaffold.ts";
 
 interface ParsedArgs {
@@ -52,7 +52,7 @@ function optionValues(args: ParsedArgs, key: string): string[] {
 }
 
 function help(): string {
-  return `ProjectMind v${PROJECTMIND_VERSION}\n\nCommands:\n  init\n  quickstart --template <id> [--title <title>]\n  demo [--pace <ms>] [--keep]\n  doctor [--json]\n  scan\n  changes\n  integration init <claude-code|codex|cursor|vscode>\n  integration check <claude-code|codex|cursor|vscode> [--json]\n  integration config <claude-code|codex|cursor|vscode|generic> [--json]\n  intent templates [--json]\n  intent create [title] [--template <id>] [--require <text>] [--preserve <text>] [--out-of-scope <text>]\n  intent bind <requirement-id> --command <configured-command> [--test <exact-name>] [--covers <source-path>] [--intent <id>]\n  intent suggest [requirement-id] [--intent <id>] [--base <git-ref>] [--json]\n  verify [intent-id] [--base <git-ref>] [--json]\n  proof status [--json]\n  proof feedback [--json]\n  proof validate <proof.json> [--json]\n  proof diff <before.json> <after.json> [--json]\n  proof history [--intent <id>] [--limit <1-100>] [--json]\n  provider scaffold <name> --id <reverse-domain-id> [--directory <path>]\n  report pr-comment [proof-path] [--previous <proof-path>] [--output <path>]\n  claim record <text> [--evidence <id>] [--intent <id>] [--requirement <id>]\n  claim report\n  remember <decision|constraint|incident> <text>\n  recall <query> [--type <decision|constraint|incident>] [--limit <1-50>]\n  mcp\n  mcp-http [--host <host>] [--port <port>]\n`;
+  return `ProjectMind v${PROJECTMIND_VERSION}\n\nCommands:\n  init\n  quickstart --template <id> [--title <title>]\n  demo [--pace <ms>] [--keep]\n  doctor [--json]\n  scan\n  changes\n  integration init <claude-code|codex|cursor|vscode>\n  integration check <claude-code|codex|cursor|vscode> [--json]\n  integration config <claude-code|codex|cursor|vscode|generic> [--json]\n  intent templates [--json]\n  intent create [title] [--template <id>] [--require <text>] [--preserve <text>] [--out-of-scope <text>]\n  intent bind <requirement-id> --command <configured-command> [--test <exact-name>] [--covers <source-path>] [--intent <id>]\n  intent suggest [requirement-id] [--intent <id>] [--base <git-ref>] [--json]\n  verify [intent-id] [--base <git-ref>] [--json]\n  proof status [--json]\n  proof show <proof-id> [--json]\n  proof feedback [--json]\n  proof validate <proof.json> [--json]\n  proof diff <before.json> <after.json> [--json]\n  proof history [--intent <id>] [--limit <1-100>] [--json]\n  provider scaffold <name> --id <reverse-domain-id> [--directory <path>]\n  report pr-comment [proof-path] [--previous <proof-path>] [--output <path>]\n  claim record <text> [--evidence <id>] [--intent <id>] [--requirement <id>]\n  claim report\n  remember <decision|constraint|incident> <text>\n  recall <query> [--type <decision|constraint|incident>] [--limit <1-50>]\n  mcp\n  mcp-http [--host <host>] [--port <port>]\n`;
 }
 
 type IntegrationClient = "claude-code" | "codex" | "cursor" | "vscode" | "generic";
@@ -467,6 +467,23 @@ async function main(): Promise<void> {
       `Commit: ${result.commit ?? "working-tree"}`,
       `Requirements: ${result.requirements}`,
       `Evidence records: ${result.evidence}`,
+    ].join("\n"));
+    return;
+  }
+
+  if (command === "proof" && subcommand === "show") {
+    if (rest.length !== 1) throw new Error("Usage: projectmind proof show <proof-id> [--json]");
+    const summary = await summarizeHistoricalProof(root, rest[0]!);
+    if (args.options.has("json")) console.log(JSON.stringify(summary, null, 2));
+    else console.log([
+      `Historical ProofPack: ${summary.proofId}`,
+      `Intent: ${summary.intentId}`,
+      `Recorded verdict: ${summary.recordedVerdict}`,
+      `Created: ${summary.createdAt}`,
+      `Commit: ${summary.commit ?? "working-tree"}`,
+      ...summary.requirements.map(({ requirementId, status, evidenceCount }) =>
+        `${requirementId}  ${status}  (${evidenceCount} evidence records)`),
+      "No checks ran and repository freshness was not evaluated.",
     ].join("\n"));
     return;
   }
