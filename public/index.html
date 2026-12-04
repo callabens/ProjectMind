@@ -1,110 +1,154 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b0f0e">
-    <title>ProjectMind — Evidence before verdicts</title>
-    <meta name="description" content="ProjectMind verifies AI coding-agent claims against fresh tests, repository state, and explicit requirements.">
-    <meta property="og:title" content="ProjectMind — Evidence before verdicts">
-    <meta property="og:description" content="Your agent writes code. ProjectMind checks the evidence.">
-    <link rel="stylesheet" href="/styles.css">
-    <script src="/app.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="ProjectMind home"><span aria-hidden="true">›</span> ProjectMind</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="https://github.com/callabens/ProjectMind#readme">Docs</a>
-        <a href="https://github.com/callabens/ProjectMind">GitHub</a>
-        <a href="https://www.npmjs.com/package/@callabens/projectmind">npm</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>ProjectMind | Proof, not promises</title>
+  <meta name="description" content="Verify AI coding work against fresh tests, explicit requirements, and the exact repository state. Open source and local-first.">
+  <meta property="og:title" content="ProjectMind | Proof, not promises">
+  <meta property="og:description" content="Your agent says done. ProjectMind checks the evidence.">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top"><img src="/mark.svg" alt="" width="35" height="35">ProjectMind<span aria-hidden="true">.</span></a>
+      <nav aria-label="Primary">
+        <a href="#workflow">How it works</a>
+        <a href="#setup">Get started</a>
+        <a href="https://github.com/callabens/ProjectMind">GitHub <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </nav>
-      <a class="button button-accent header-cta" href="#install">Install ProjectMind <span aria-hidden="true">→</span></a>
-    </header>
+      <a class="button nav-cta" href="#demo">Try the demo <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6m0-5v5H4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </header>
 
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="hero-copy">
-          <p class="eyebrow">Open source. Local first. Model agnostic.</p>
-          <h1>Your agent writes code. <span>ProjectMind</span> checks the evidence.</h1>
-          <p class="lede">Agent claims aren’t trusted until fresh tests, repository state, and explicit requirement bindings produce a verdict.</p>
-
-          <div class="install-command" id="install">
-            <code><span aria-hidden="true">$</span> npm install -g @callabens/projectmind@next</code>
-            <button class="copy-button" type="button" data-copy="npm install -g @callabens/projectmind@next" aria-label="Copy install command">Copy</button>
-          </div>
-          <div class="hero-actions">
-            <a class="button button-accent" href="https://github.com/callabens/ProjectMind#try-it-on-your-repository">Start locally</a>
-            <a class="button button-outline" href="https://github.com/callabens/ProjectMind/blob/main/docs/ONLINE_MCP.md">Connect online MCP</a>
-          </div>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="headline">
+      <div class="hero-copy">
+        <div class="overline"><span class="pulse" aria-hidden="true"></span> OPEN SOURCE <span aria-hidden="true">/</span> DEVELOPER PREVIEW</div>
+        <h1 id="headline">Your agent says<br class="wide-break"> “done.”<br><em>Prove it.</em></h1>
+        <p class="intro">ProjectMind checks AI-written code against explicit requirements, fresh test results, and the exact repository state.</p>
+        <div class="actions">
+          <a class="button primary" href="#demo">Explore the evidence <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M6 2v8m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="button secondary" href="#setup">Set up ProjectMind</a>
         </div>
+        <p class="hero-note"><span aria-hidden="true">⌁</span> Local by default. No model API required.</p>
+      </div>
 
-        <section class="proof-terminal" id="demo" aria-labelledby="demo-title">
-          <div class="terminal-bar">
-            <strong id="demo-title"><span aria-hidden="true">›</span> Trust gate demo</strong>
-            <span class="terminal-status" data-terminal-status>Example · no code runs</span>
+      <section class="console" id="demo" aria-labelledby="demo-title">
+        <header class="console-top">
+          <span class="console-icon" aria-hidden="true">⌘</span>
+          <h2 id="demo-title">Evidence explorer</h2>
+          <span class="sample">SIMULATION</span>
+        </header>
+        <div class="console-body">
+          <div class="scenario-label"><span>01 / CHOOSE A SCENARIO</span><span>NO CODE RUNS</span></div>
+          <div class="scenarios" role="group" aria-label="Verification scenario" data-enhance hidden>
+            <button type="button" data-scenario="missing" aria-pressed="true"><span>01</span>Missing link</button>
+            <button type="button" data-scenario="verified" aria-pressed="false"><span>02</span>Fresh proof</button>
+            <button type="button" data-scenario="regression" aria-pressed="false"><span>03</span>Regression</button>
           </div>
-          <div class="demo-controls" data-demo-controls hidden>
-            <label for="proof-scenario">Scenario</label>
-            <select id="proof-scenario" data-scenario>
-              <option value="missing">1. Passing test, missing binding</option>
-              <option value="verified">2. Bind the exact test</option>
-              <option value="regression">3. Introduce a regression</option>
-            </select>
+          <noscript><p class="fallback">Static example: a passing test has no requirement binding.</p></noscript>
+          <dl class="evidence">
+            <div><dt>Intent <span>REQ-1</span></dt><dd>Valid users can sign in.</dd></div>
+            <div><dt>Fresh test</dt><dd><span class="tag pass" data-test-badge>PASS</span><span data-test-detail>sign-in succeeds</span></dd></div>
+            <div><dt>Requirement link</dt><dd><span class="tag warn" data-bind-badge>MISSING</span><span data-bind-detail>No testcase bound</span></dd></div>
+          </dl>
+          <div class="verdict" data-verdict-card data-tone="warn" role="status" aria-atomic="true">
+            <span class="verdict-icon" aria-hidden="true" data-verdict-icon>!</span>
+            <div><div class="verdict-label">VERDICT</div><strong data-demo-verdict>NOT_VERIFIED</strong>
+            <p data-demo-reason>The test passes, but it hasn’t been tied to this requirement.</p></div>
           </div>
-          <ol class="proof-steps" id="demo-proof">
-            <li class="proof-step is-visible">
-              <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Intent</strong></div><p>REQ-1: Login succeeds with valid credentials.</p></div>
-            </li>
-            <li class="proof-step is-visible">
-              <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Change</strong></div><p data-demo-change>The agent adds login code and a test.</p></div>
-            </li>
-            <li class="proof-step is-visible">
-              <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Evidence</strong></div><ul><li data-demo-test>Test: login succeeds (passed)</li><li data-demo-binding>REQ-1: no explicit test binding</li></ul></div>
-            </li>
-            <li class="proof-step verdict is-visible">
-              <span class="step-marker" aria-hidden="true"></span>
-              <div role="status" aria-atomic="true"><div class="step-heading"><strong>Verdict</strong></div><p data-demo-reason>A passing test is not proof until it is bound to the requirement.</p><b class="verified not-verified" data-demo-verdict>NOT_VERIFIED</b></div>
-            </li>
-          </ol>
-          <div class="terminal-footer"><a href="https://github.com/callabens/ProjectMind/blob/main/docs/DEMO.md">Run the real CLI demo <span aria-hidden="true">↗</span></a><button type="button" data-replay aria-controls="demo-proof" hidden>Replay</button></div>
-        </section>
-      </section>
-
-      <section class="trust" id="how-it-works">
-        <div class="trust-copy">
-          <p class="eyebrow">The trust boundary</p>
-          <h2>Agent output is a claim.<br>Evidence turns it into a verdict.</h2>
-          <p>ProjectMind runs fresh checks, inspects the real repository state, and checks explicit requirement bindings before accepting an agent’s work. If the evidence doesn’t line up, the change isn’t verified.</p>
-        </div>
-        <div class="trust-flow" aria-label="ProjectMind trust flow">
-          <article><span>01</span><h3>Intent</h3><p>A goal or requirement the agent is asked to fulfill.</p></article>
-          <article><span>02</span><h3>Change</h3><p>Agent writes and applies code.</p></article>
-          <article><span>03</span><h3>Evidence</h3><p>Fresh checks, repository state, and bindings are inspected.</p></article>
-          <article class="flow-verdict"><span>04</span><h3>Verdict</h3><p>Only matching evidence earns <strong>VERIFIED</strong>.</p></article>
+          <details class="json-panel">
+            <summary>Inspect example CLI JSON</summary>
+            <div class="json-body">
+              <pre><code data-proof-json>{
+  "version": 1,
+  "intentId": "PM-0001",
+  "proofId": "proof_111111111111111111111111",
+  "status": "NOT_VERIFIED",
+  "requirements": [
+    {
+      "requirementId": "REQ-1",
+      "status": "UNVERIFIED"
+    }
+  ]
+}</code></pre>
+              <button type="button" class="small-copy" data-copy-target="[data-proof-json]" data-enhance hidden>Copy example JSON</button>
+            </div>
+          </details>
+          <a class="console-link" href="https://github.com/callabens/ProjectMind/blob/main/docs/DEMO.md">Run the real CLI demo <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </section>
+    </section>
 
-      <section class="closing">
-        <p class="eyebrow">Built for agentic development</p>
-        <h2>Make “done” mean proven.</h2>
-        <p>Use the CLI locally, connect through MCP, or add ProjectMind to CI. The verification boundary stays deterministic.</p>
-        <div class="hero-actions">
-          <a class="button button-accent" href="https://github.com/callabens/ProjectMind#try-it-on-your-repository">Read the quick start</a>
-          <a class="button button-outline" href="https://github.com/callabens/ProjectMind">View source</a>
+    <div class="principles">
+      <div class="wrap principles-inner">
+        <span class="overline">DESIGNED FOR TRUST</span>
+        <ul><li><span aria-hidden="true">◆</span> Local-first</li><li><span aria-hidden="true">◆</span> Model-agnostic</li><li><span aria-hidden="true">◆</span> Apache-2.0</li></ul>
+      </div>
+    </div>
+
+    <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <p class="overline"><span class="index">01</span> THE VERIFICATION LOOP</p>
+        <h2 id="workflow-title">“Done” is a claim.<br>Evidence is the receipt.</h2>
+        <p>A green test suite is useful. A test tied to the right requirement and run against the current code is proof of something specific.</p>
+      </div>
+      <ol class="steps">
+        <li><div class="step-top"><span class="step-icon" aria-hidden="true">◎</span><span>01 / INTENT</span></div><h3>Define what must hold.</h3><p>Write the requirement and bind it to the exact test that demonstrates it.</p></li>
+        <li><div class="step-top"><span class="step-icon" aria-hidden="true">⌁</span><span>02 / EVIDENCE</span></div><h3>Run the relevant checks.</h3><p>Collect fresh test results against the current repository state. Old results don’t count.</p></li>
+        <li><div class="step-top"><span class="step-icon" aria-hidden="true">▤</span><span>03 / VERDICT</span></div><h3>Keep the proof.</h3><p>Get a result for each requirement and a ProofPack artifact you can inspect or compare.</p></li>
+      </ol>
+      <p class="scope-note"><strong>What it proves:</strong> your declared checks passed for this repository state. It doesn’t prove the code is bug-free. <a href="https://github.com/callabens/ProjectMind/blob/main/docs/VERIFICATION.md">Read the trust model <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </section>
+
+    <section class="setup" id="setup" aria-labelledby="setup-title">
+      <div class="wrap setup-inner">
+        <div class="section-head">
+          <p class="overline"><span class="index">02</span> START HERE</p>
+          <h2 id="setup-title">Fits the way<br>you already work.</h2>
+          <p>Run it locally, read a hosted example through MCP, or check a pull request in CI.</p>
+          <a class="text-link" href="https://github.com/callabens/ProjectMind#try-it-on-your-repository">Read the quickstart <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-      </section>
-    </main>
+        <div class="setup-options">
+          <details open>
+            <summary><span class="setup-number">01</span><span>Local CLI</span><span class="setup-meta">NODE 22.18+</span></summary>
+            <div class="setup-body"><p>Install the development preview, then run the isolated demo. It doesn’t require a model account.</p>
+              <div class="snippet"><pre><code id="install">npm install -g @callabens/projectmind@next
+projectmind demo</code></pre><button type="button" data-copy-target="#install" data-enhance hidden>Copy commands</button></div>
+            </div>
+          </details>
+          <details>
+            <summary><span class="setup-number">02</span><span>Agent integrations</span><span class="setup-meta">MCP</span></summary>
+            <div class="setup-body"><p>Use ProjectMind in Claude Code, Codex, Cursor, or VS Code. The public web connector is a read-only example, not a connection to your repository.</p>
+              <div class="snippet"><pre><code id="endpoint">https://projectmind-tau.vercel.app/mcp</code></pre><button type="button" data-copy-target="#endpoint" data-enhance hidden>Copy endpoint</button></div>
+              <a href="https://github.com/callabens/ProjectMind/blob/main/docs/ONLINE_MCP.md">Online MCP setup <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="https://github.com/callabens/ProjectMind#mcp-and-ci">Local integrations <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </details>
+          <details>
+            <summary><span class="setup-number">03</span><span>Continuous integration</span><span class="setup-meta">CI</span></summary>
+            <div class="setup-body"><p>Run verification on a trusted CI runner. Use JSON for scripts or the GitHub Action to attach proof to a workflow.</p>
+              <div class="snippet"><pre><code id="ci-example">projectmind verify --json</code></pre><button type="button" data-copy-target="#ci-example" data-enhance hidden>Copy command</button></div>
+              <a href="https://github.com/callabens/ProjectMind/blob/main/docs/VERIFICATION.md#automation-output">JSON output guide <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-      <a class="wordmark" href="#top"><span aria-hidden="true">›</span> ProjectMind</a>
-      <p>Open-source evidence verification for coding agents.</p>
-      <div><a href="/health">Health</a><a href="/mcp">MCP endpoint</a><a href="https://github.com/callabens/ProjectMind/blob/main/LICENSE">Apache-2.0</a></div>
-    </footer>
-  </body>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="#top"><img src="/mark.svg" alt="" width="32" height="32">ProjectMind<span aria-hidden="true">.</span></a><p>Open-source verification for coding agents.</p></div>
+      <nav aria-label="Project resources"><a href="https://github.com/callabens/ProjectMind">GitHub</a><a href="https://www.npmjs.com/package/@callabens/projectmind">npm</a><a href="/health">Health</a><a href="/mcp">MCP endpoint</a></nav>
+    </div>
+  </footer>
+  <div class="sr-only" role="status" data-copy-status></div>
+</body>
 </html>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -35,4 +35,28 @@ test("proof validate fails closed for malformed external artifacts", async () =>
     assert.match(String((error as { stderr?: string }).stderr), /ProjectMind error:/);
     return true;
   });
+});
+
+test("proof show inspects a selected historical artifact without running checks", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "projectmind-proof-show-"));
+  t.after(async () => rm(root, { recursive: true, force: true }));
+  const directory = join(root, ".projectmind", "proofs");
+  await mkdir(directory, { recursive: true });
+  const stored = await readFile(fixture, "utf8");
+  const proofId = "proof_111111111111111111111111";
+  await writeFile(join(directory, "saved.json"), stored);
+  const args = ["--experimental-strip-types", cli, "proof", "show"];
+  const { stdout } = await exec(process.execPath, [...args, proofId, "--json"], { cwd: root });
+  assert.deepEqual(JSON.parse(stdout), {
+    version: 1, historical: true, proofId, project: "auth-demo", intentId: "PM-0001",
+    createdAt: "2026-10-02T10:00:02.000Z", commit: "1111111111111111111111111111111111111111",
+    recordedVerdict: "VERIFIED",
+    requirements: [{ requirementId: "REQ-1", status: "VERIFIED", evidenceCount: 1 }],
+  });
+  const text = await exec(process.execPath, [...args, proofId], { cwd: root });
+  assert.match(text.stdout, /No checks ran and repository freshness was not evaluated/);
+  await assert.rejects(exec(process.execPath, [...args, "proof_222222222222222222222222"], { cwd: root }), /not found/);
+  await assert.rejects(exec(process.execPath, [...args, "saved.json"], { cwd: root }), /Expected a ProofPack id/);
+  await writeFile(join(directory, "duplicate.json"), stored);
+  await assert.rejects(exec(process.execPath, [...args, proofId], { cwd: root }), /ambiguous/);
 });
