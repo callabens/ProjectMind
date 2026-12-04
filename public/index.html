@@ -36,36 +36,44 @@
             <button class="copy-button" type="button" data-copy="npm install -g @callabens/projectmind@next" aria-label="Copy install command">Copy</button>
           </div>
           <div class="hero-actions">
-            <a class="button button-accent" href="https://github.com/callabens/ProjectMind#quick-start">Start locally</a>
+            <a class="button button-accent" href="https://github.com/callabens/ProjectMind#try-it-on-your-repository">Start locally</a>
             <a class="button button-outline" href="https://github.com/callabens/ProjectMind/blob/main/docs/ONLINE_MCP.md">Connect online MCP</a>
           </div>
         </div>
 
-        <div class="proof-terminal" aria-label="ProjectMind verification example">
+        <section class="proof-terminal" id="demo" aria-labelledby="demo-title">
           <div class="terminal-bar">
-            <strong><span aria-hidden="true">›</span> ProjectMind</strong>
-            <span class="terminal-status" data-terminal-status>verifying...</span>
+            <strong id="demo-title"><span aria-hidden="true">›</span> Trust gate demo</strong>
+            <span class="terminal-status" data-terminal-status>Example · no code runs</span>
           </div>
-          <ol class="proof-steps">
+          <div class="demo-controls" data-demo-controls hidden>
+            <label for="proof-scenario">Scenario</label>
+            <select id="proof-scenario" data-scenario>
+              <option value="missing">1. Passing test, missing binding</option>
+              <option value="verified">2. Bind the exact test</option>
+              <option value="regression">3. Introduce a regression</option>
+            </select>
+          </div>
+          <ol class="proof-steps" id="demo-proof">
             <li class="proof-step is-visible">
               <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Intent</strong><time>10:14:03</time></div><p>Agent proposes a change.</p><code>“Add rate limiting to the API.”</code></div>
+              <div><div class="step-heading"><strong>Intent</strong></div><p>REQ-1: Login succeeds with valid credentials.</p></div>
             </li>
             <li class="proof-step is-visible">
               <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Change</strong><time>10:14:21</time></div><p>Code is written and applied.</p><code>M&nbsp; src/api/rateLimiter.ts<br>A&nbsp; tests/rateLimiter.test.ts</code></div>
+              <div><div class="step-heading"><strong>Change</strong></div><p data-demo-change>The agent adds login code and a test.</p></div>
             </li>
             <li class="proof-step is-visible">
               <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Evidence</strong><time>10:14:36</time></div><p>Fresh tests, repository state, and requirement bindings are checked.</p><ul><li><span>PASS</span> Tests pass (12/12)</li><li><span>PASS</span> Repository matches claim</li><li><span>PASS</span> Requirements traced (REQ-3)</li></ul></div>
+              <div><div class="step-heading"><strong>Evidence</strong></div><ul><li data-demo-test>Test: login succeeds (passed)</li><li data-demo-binding>REQ-1: no explicit test binding</li></ul></div>
             </li>
             <li class="proof-step verdict is-visible">
               <span class="step-marker" aria-hidden="true"></span>
-              <div><div class="step-heading"><strong>Verdict</strong><time>10:14:36</time></div><p>The change is consistent with intent, evidence, and requirements.</p><b class="verified">VERIFIED</b></div>
+              <div role="status" aria-atomic="true"><div class="step-heading"><strong>Verdict</strong></div><p data-demo-reason>A passing test is not proof until it is bound to the requirement.</p><b class="verified not-verified" data-demo-verdict>NOT_VERIFIED</b></div>
             </li>
           </ol>
-          <div class="terminal-footer"><span>Intent</span><i>→</i><span>Change</span><i>→</i><span>Evidence</span><i>→</i><strong>Verdict</strong><button type="button" data-replay>Replay</button></div>
-        </div>
+          <div class="terminal-footer"><a href="https://github.com/callabens/ProjectMind/blob/main/docs/DEMO.md">Run the real CLI demo <span aria-hidden="true">↗</span></a><button type="button" data-replay aria-controls="demo-proof" hidden>Replay</button></div>
+        </section>
       </section>
 
       <section class="trust" id="how-it-works">
@@ -87,7 +95,7 @@
         <h2>Make “done” mean proven.</h2>
         <p>Use the CLI locally, connect through MCP, or add ProjectMind to CI. The verification boundary stays deterministic.</p>
         <div class="hero-actions">
-          <a class="button button-accent" href="https://github.com/callabens/ProjectMind#quick-start">Read the quick start</a>
+          <a class="button button-accent" href="https://github.com/callabens/ProjectMind#try-it-on-your-repository">Read the quick start</a>
           <a class="button button-outline" href="https://github.com/callabens/ProjectMind">View source</a>
         </div>
       </section>
