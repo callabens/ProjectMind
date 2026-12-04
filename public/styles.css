@@ -59,16 +59,11 @@ h1 span { color: var(--accent); }
 .verdict .step-marker { border: 5px solid var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .step-heading { display: flex; justify-content: space-between; gap: 1rem; }
 .step-heading strong { font-family: var(--display); font-size: .98rem; }
-.step-heading time { color: #78827e; font-size: .67rem; }
 .proof-step p { margin: .32rem 0; color: var(--muted); font-size: .72rem; line-height: 1.45; }
-.proof-step code { color: #bbc3bf; font: .7rem/1.5 var(--mono); }
 .proof-step ul { list-style: none; padding: 0; margin: .45rem 0 0; font-size: .7rem; line-height: 1.7; color: #c8cecb; }
-.proof-step li span { color: var(--accent); font-size: .58rem; margin-right: .5rem; }
 .verdict strong { color: var(--accent); }
 .verified { display: inline-block; margin-top: .5rem; padding: .5rem .65rem; border: 1px solid var(--accent); color: var(--accent); font-size: .82rem; }
 .terminal-footer { gap: .7rem; border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); }
-.terminal-footer i { font-style: normal; color: #6f7975; }
-.terminal-footer strong { color: var(--text); }
 .terminal-footer button { margin-left: auto; }
 .terminal-footer a { color: var(--muted); text-underline-offset: .2em; }
 .terminal-footer a:hover { color: var(--accent); }
@@ -93,7 +88,7 @@ footer div { justify-self: end; display: flex; gap: 1.4rem; }
 @media (max-width: 1100px) {
   .site-header { grid-template-columns: 1fr auto; }
   .nav-links { display: none; }
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { max-width: 850px; }
   .proof-terminal { width: 100%; max-width: 760px; }
   .trust { grid-template-columns: 1fr; }
