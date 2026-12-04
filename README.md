@@ -5,6 +5,8 @@
 
 **Your agent writes code. ProjectMind checks the evidence.**
 
+[Try the interactive trust gate demo](https://projectmind-tau.vercel.app/#demo) (no install required).
+
 An open-source, local-first verification and project-intelligence layer for AI coding agents and human developers. No model API or cloud account is required.
 
 **Intent → Change → Evidence → Verdict**
