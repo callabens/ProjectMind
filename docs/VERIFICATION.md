@@ -65,6 +65,14 @@ Coverage is command-level, not per-testcase. It proves that the bound command ex
 - invalid JSON contract or unsafe intent id (setup error, exit 1)
 - Project Constitution dependency violation or sensitive-path change without its required fresh evidence kinds
 
+## Automation output
+
+Use `projectmind verify --json` to run fresh verification and emit one JSON summary on stdout for CI or other tooling. Version 1 includes `version`, `intentId`, `proofId`, the overall `status`, and a `requirements` array containing each `requirementId` and its `status`. It does not include command output, raw evidence, or filesystem paths. The normal ProofPack is still saved.
+
+Exit codes are unchanged: `0` for `VERIFIED`, `2` for any other completed verdict, and `1` for setup or runtime errors (stderr, no JSON on stdout). Treat only exit code `0` as success.
+
+## Historical evidence
+
 Stored ProofPacks are historical artifacts. The CLI does not accept them as current execution evidence. The MCP evidence reader does not refresh a saved verdict.
 
 `projectmind proof status [--json]` and `projectmind_get_verification_status` validate the latest historical ProofPack and compare its recorded repository fingerprint with the current repository state. They report `NOT_AVAILABLE`, `INVALID_ARTIFACT`, `STALE`, or `MATCHING_REPOSITORY_STATE`; even the matching state remains a recorded historical verdict and does not execute checks or issue a new verdict. The CLI exits with status 2 unless the repository state matches, making missing, malformed, and stale history visible in scripts without treating the recorded verdict itself as a new verification run.
