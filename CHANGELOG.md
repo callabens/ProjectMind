@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — 0.1.0-dev.3 preview candidate
+## Unreleased — 0.1.0-dev.4 preview candidate
+
+- Check all supported project-scoped MCP integrations with `projectmind integration check all`.
+- Print the installed CLI version with `--version`, `-v`, or `version`.
+- Emit a machine-readable verdict for a fresh run with `projectmind verify --json`.
+- Inspect a saved ProofPack by ID with `projectmind proof show <proof-id> [--json]`.
+- Exercise these commands from the npm-installed tarball in package CI.
+
+## 0.1.0-dev.3
 
 - Add `projectmind_get_overview` as the preferred read-only MCP entry point for project context, active intent and historical verification status.
 - Add fail-closed `projectmind integration check` validation for Claude Code, Codex, Cursor and VS Code project configuration.
@@ -41,6 +49,4 @@
 - Add Engineering Memory Lite with versioned local decision/constraint/incident records, deterministic ranked retrieval, CLI recall, and a read-only MCP search tool.
 - Document trust limits and scope the roadmap to the v0.3 application candidate.
 
-No stable release has occurred. Public development previews `0.1.0-dev.1` and `0.1.0-dev.2` are available on npm; the `next` tag currently points to `0.1.0-dev.2`.
-
-The manifest is prepared for `@callabens/projectmind@0.1.0-dev.3` on the non-default `next` npm tag. This does not mark a stable release or claim that the candidate has been published.
+No stable release has occurred. `0.1.0-dev.3` is a published npm preview. The manifest for `0.1.0-dev.4` is a candidate for the `next` tag and does not imply publication.
