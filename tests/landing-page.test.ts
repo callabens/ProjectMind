@@ -27,3 +27,8 @@ test('landing page preserves the demo and install anchors and the health and MCP
   assert.match(html, /href="\/health"/);
   assert.match(html, /href="\/mcp"/);
 });
+
+test('landing page labels the minimum preview version for CI JSON output', () => {
+  assert.match(html, /JSON output requires ProjectMind <code>0\.1\.0-dev\.4<\/code> or newer/);
+  assert.match(html, /older previews support plain <code>projectmind verify<\/code>/);
+});

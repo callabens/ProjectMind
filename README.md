@@ -58,9 +58,10 @@ Install the development preview from npm:
 
 ```bash
 npm install --global @callabens/projectmind@next
-projectmind --version
 projectmind --help
 ```
+
+The version-only `projectmind --version` flag requires `0.1.0-dev.4` or newer. Check which version npm currently serves with `npm view @callabens/projectmind@next version`.
 
 Run the source CLI by absolute path from the root of a trusted Git repository with at least one commit. `init` detects package scripts but does not execute them.
 
@@ -105,7 +106,7 @@ Free-form claims can carry explicit evidence, intent, and requirement links. `pr
 - [VS Code / GitHub Copilot setup](integrations/vscode/README.md)
 
 Validate any generated client configuration without launching it: `projectmind integration check <claude-code|codex|cursor|vscode>`. The check fails closed on missing, malformed, drifted, execution-enabled, or PATH-unresolvable settings. It never launches the configured command.
-Use `projectmind integration check all` to summarize every supported client at once. Unconfigured editors are reported as `NOT_CONFIGURED`; configured clients still fail closed on unsafe or broken settings.
+With `0.1.0-dev.4` or newer, use `projectmind integration check all` to summarize every supported client at once. Unconfigured editors are reported as `NOT_CONFIGURED`; configured clients still fail closed on unsafe or broken settings.
 - [Online MCP / Claude custom connector](docs/ONLINE_MCP.md)
 - [Generic MCP setup](integrations/generic-mcp/README.md)
 - [GitHub Action setup](integrations/github-action/README.md)
